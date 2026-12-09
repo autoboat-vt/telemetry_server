@@ -162,7 +162,7 @@ class WaypointEndpoint:
 
             try:
                 telemetry_instance = self._get_instance(instance_id)
-                is_empty = len(telemetry_instance.waypoints) == 0
+                is_empty = int(len(telemetry_instance.waypoints) == 0)
                 return jsonify(is_empty), 200
 
             except TypeError as e:
