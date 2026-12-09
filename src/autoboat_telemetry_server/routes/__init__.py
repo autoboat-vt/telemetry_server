@@ -32,7 +32,8 @@ Boat Status Routes:
 Waypoint Routes:
 - `/waypoints/test`: Test route for waypoints.
 - `/waypoints/get/<int:instance_id>`: Get the current waypoints.
-- `/waypoints/get_new/<int:instance_id>`: Get the latest waypoints for
+- `/waypoints/get_new/<int:instance_id>`: Get the current waypoints if they haven't been seen yet.
+- `/waypoints/is_empty/<int:instance_id>`: Check if the current waypoints are empty.
 - `/waypoints/set/<int:instance_id>`: Set the waypoints from the request data.
 
 Obstacle Routes:
