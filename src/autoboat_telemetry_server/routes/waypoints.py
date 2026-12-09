@@ -140,6 +140,37 @@ class WaypointEndpoint:
                 db.session.rollback()
                 return jsonify(str(e)), 500
 
+        @self._blueprint.route("/is_empty/<int:instance_id>", methods=["GET"])
+        @shared_lock_manager.require_read_lock
+        def is_empty_route(instance_id: int) -> ResponseType:
+            """
+            Check if the waypoints for a specific telemetry instance are empty.
+
+            Method: GET
+
+            Parameters
+            ----------
+            instance_id
+                The ID of the telemetry instance to check the waypoints for.
+
+            Returns
+            -------
+            :type:`ResponseType`
+                A tuple containing a JSON response with a boolean indicating whether the waypoints are empty,
+                or an error message if the instance is not found.
+            """
+
+            try:
+                telemetry_instance = self._get_instance(instance_id)
+                is_empty = len(telemetry_instance.waypoints) == 0
+                return jsonify(is_empty), 200
+
+            except TypeError as e:
+                return jsonify(str(e)), 404
+
+            except Exception as e:
+                return jsonify(str(e)), 500
+
         @self._blueprint.route("/set/<int:instance_id>", methods=["POST"])
         @shared_lock_manager.require_write_lock
         def set_route(instance_id: int) -> ResponseType:
